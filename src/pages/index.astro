@@ -33,6 +33,15 @@ const actions = [
   },
 ];
 
+const gallery = [
+  { file: 'natacion-1', width: 810, height: 1080, alt: 'Entrenador junto a la alberca durante una competencia de natación' },
+  { file: 'natacion-2', width: 1200, height: 1600, alt: 'Nadador frente al panel del PanAm Aquatics Masters Championships, Buenos Aires 2026' },
+  { file: 'natacion-3', width: 1200, height: 1600, alt: 'Participantes con medallas en el podio del campeonato PanAm Masters 2026' },
+  { file: 'natacion-4', width: 960, height: 1280, alt: 'Dos participantes junto al podio del campeonato de natación en Buenos Aires' },
+  { file: 'natacion-5', width: 960, height: 1280, alt: 'Nadador con medallas acompañado junto al podio del PanAm Masters 2026' },
+  { file: 'natacion-6', width: 900, height: 1600, alt: 'Abdon Marín Méndez en una imagen de Club Berimbau del PanAm Aquatics Masters 2026' },
+];
+
 const mantra = ['MENTE', 'CUERPO', 'DISCIPLINA', 'RESULTADOS'];
 ---
 
@@ -42,17 +51,17 @@ const mantra = ['MENTE', 'CUERPO', 'DISCIPLINA', 'RESULTADOS'];
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Abdon Marín | Entrenador personalizado de natación, atletismo y triatlón</title>
-    <meta name="description" content="Entrenamiento personalizado con S. Abdon Marín: natación, atletismo, triatlón y preparación multideportiva en Club Berimbau, Estado de México y en línea." />
-    <meta name="keywords" content="entrenador de natación, entrenador de atletismo, entrenador de triatlón, entrenamiento personalizado, Club Berimbau, Estado de México, entrenamiento en línea" />
+    <meta name="description" content="Entrenamiento personalizado con S. Abdon Marín: natación, atletismo, triatlón y preparación multideportiva en Club Berimbau, Lomas Verdes, Naucalpan y en línea." />
+    <meta name="keywords" content="entrenador de natación, entrenador de atletismo, entrenador de triatlón, entrenamiento personalizado, Club Berimbau, Lomas Verdes, Naucalpan, entrenamiento en línea" />
     <link rel="canonical" href="https://abdon.mx/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#080b07" />
     <meta name="author" content="S. Abdon Marín" />
     <meta name="geo.region" content="MX-MEX" />
-    <meta name="geo.placename" content="Club Berimbau, Estado de México" />
+    <meta name="geo.placename" content="Club Berimbau, Lomas Verdes, Naucalpan" />
     <meta property="og:url" content="https://abdon.mx/" />
     <meta property="og:title" content="Abdon Marín | Entrenador personalizado multideportivo" />
-    <meta property="og:description" content="Natación, atletismo, triatlón y preparación personalizada en Club Berimbau, Estado de México y en línea." />
+    <meta property="og:description" content="Natación, atletismo, triatlón y preparación personalizada en Club Berimbau, Lomas Verdes, Naucalpan y en línea." />
     <meta property="og:image" content="https://abdon.mx/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -63,7 +72,7 @@ const mantra = ['MENTE', 'CUERPO', 'DISCIPLINA', 'RESULTADOS'];
     <meta property="og:type" content="profile" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Abdon Marín | Entrenador personalizado multideportivo" />
-    <meta name="twitter:description" content="Natación, atletismo, triatlón y preparación personalizada en Club Berimbau, Estado de México y en línea." />
+    <meta name="twitter:description" content="Natación, atletismo, triatlón y preparación personalizada en Club Berimbau, Lomas Verdes, Naucalpan y en línea." />
     <meta name="twitter:image" content="https://abdon.mx/og.jpg" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -94,9 +103,9 @@ const mantra = ['MENTE', 'CUERPO', 'DISCIPLINA', 'RESULTADOS'];
           '@type': ['LocalBusiness', 'SportsActivityLocation'], '@id': 'https://abdon.mx/#business',
           name: 'EcabMx', alternateName: 'Entrenamiento con S. Abdon Marín', url: 'https://abdon.mx/', image: 'https://abdon.mx/og.jpg',
           telephone: '+52-55-3253-5233', priceRange: '$$', currenciesAccepted: 'MXN',
-          description: 'Entrenamiento personalizado de natación, atletismo y triatlón en Club Berimbau, Estado de México, además de programas en línea.',
-          areaServed: [{ '@type': 'AdministrativeArea', name: 'Estado de México' }, { '@type': 'Country', name: 'México' }],
-          address: { '@type': 'PostalAddress', addressLocality: 'Club Berimbau', addressRegion: 'Estado de México', addressCountry: 'MX' },
+          description: 'Entrenamiento personalizado de natación, atletismo y triatlón en Club Berimbau, Lomas Verdes, Naucalpan, además de programas en línea.',
+          areaServed: [{ '@type': 'City', name: 'Naucalpan de Juárez' }, { '@type': 'Place', name: 'Lomas Verdes' }, { '@type': 'AdministrativeArea', name: 'Estado de México' }, { '@type': 'Country', name: 'México' }],
+          address: { '@type': 'PostalAddress', addressLocality: 'Naucalpan de Juárez', addressRegion: 'Estado de México', addressCountry: 'MX' },
           hasMap: 'https://maps.app.goo.gl/T1rkvCFSEc2844om8', sameAs: ['https://www.instagram.com/ecab.mx'],
           employee: { '@id': 'https://abdon.mx/#person' },
           hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Entrenamientos EcabMx', itemListElement: [
@@ -113,7 +122,7 @@ const mantra = ['MENTE', 'CUERPO', 'DISCIPLINA', 'RESULTADOS'];
           mainEntity: [
             {
               '@type': 'Question', name: '¿Dónde entrena S. Abdon Marín?',
-              acceptedAnswer: { '@type': 'Answer', text: 'Las sesiones presenciales se realizan en Club Berimbau, Estado de México, México.' }
+              acceptedAnswer: { '@type': 'Answer', text: 'Las sesiones presenciales se realizan en Club Berimbau, Lomas Verdes 1.ª Sección, Naucalpan de Juárez, Estado de México.' }
             },
             {
               '@type': 'Question', name: '¿Hay entrenamientos en línea?',
@@ -169,7 +178,7 @@ const mantra = ['MENTE', 'CUERPO', 'DISCIPLINA', 'RESULTADOS'];
       </section>
 
       <section id="agenda" class="px-5 py-12 lg:px-0 lg:py-0" aria-label="Contacto y agenda de clases">
-        <div class="mb-8"><p class="text-xs font-bold tracking-[0.35em] text-[var(--acid)]">ENTRENADOR PERSONALIZADO</p><h2 class="mt-3 text-4xl font-black leading-none tracking-tight sm:text-5xl">Natación,<br />atletismo,<br />triatlón<span class="text-[var(--acid)]"> y más.</span></h2><p class="mt-5 max-w-xl text-base leading-relaxed text-white/70">Soy S. Abdon Marín. Diseño entrenamientos a tu medida para mejorar tu técnica, rendimiento y condición física, en Club Berimbau o desde cualquier lugar en línea.</p></div>
+        <div class="mb-8"><p class="text-xs font-bold tracking-[0.35em] text-[var(--acid)]">ENTRENADOR PERSONALIZADO</p><h2 class="mt-3 text-4xl font-black leading-none tracking-tight sm:text-5xl">Natación,<br />atletismo,<br />triatlón<span class="text-[var(--acid)]"> y más.</span></h2><p class="mt-5 max-w-xl text-base leading-relaxed text-white/70">Soy S. Abdon Marín. Diseño entrenamientos a tu medida para mejorar tu técnica, rendimiento y condición física, en Club Berimbau, Lomas Verdes, Naucalpan, o desde cualquier lugar en línea.</p></div>
         <div class="grid gap-3">
           {actions.map((action) => (
             <a class="action-card flex items-center gap-4 rounded-2xl border border-white/30 bg-white/[.04] px-5 py-4 backdrop-blur-sm" href={action.href} target={action.internal ? undefined : '_blank'} rel={action.internal ? undefined : 'noopener'}>
@@ -191,7 +200,7 @@ const mantra = ['MENTE', 'CUERPO', 'DISCIPLINA', 'RESULTADOS'];
         <div class="mt-12 border-t border-white/10 pt-8 text-sm leading-relaxed text-white/65">
           <p class="text-xs font-bold tracking-[0.3em] text-[var(--acid)]">NATACIÓN · ATLETISMO · TRIATLÓN · MULTIDEPORTE</p>
           <p class="mt-4">Entrenamiento personalizado para niñas, niños, jóvenes y adultos: desde iniciación y técnica hasta preparación para competencias y alto rendimiento.</p>
-          <p class="mt-4">Atención presencial en Club Berimbau, Estado de México, además de programas en línea · <a class="text-[var(--acid)] underline underline-offset-4" href="https://wa.me/525532535233" target="_blank" rel="noopener">WhatsApp +52 55 3253 5233</a></p>
+          <p class="mt-4">Atención presencial en Club Berimbau, Lomas Verdes, Naucalpan, además de programas en línea · <a class="text-[var(--acid)] underline underline-offset-4" href="https://wa.me/525532535233" target="_blank" rel="noopener">WhatsApp +52 55 3253 5233</a></p>
         </div>
 
         <section id="faq" class="mt-12 border-t border-white/10 pt-8" aria-labelledby="faq-title">
@@ -200,7 +209,7 @@ const mantra = ['MENTE', 'CUERPO', 'DISCIPLINA', 'RESULTADOS'];
           <div class="mt-5 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[.03]">
             <details class="group p-5">
               <summary class="cursor-pointer list-none pr-8 font-bold text-white/90">¿Dónde entrena S. Abdon Marín?</summary>
-              <p class="mt-3 text-sm leading-relaxed text-white/65">Las sesiones presenciales se realizan en Club Berimbau, Estado de México, México.</p>
+              <p class="mt-3 text-sm leading-relaxed text-white/65">Las sesiones presenciales se realizan en Club Berimbau, Lomas Verdes 1.ª Sección, Naucalpan de Juárez, Estado de México.</p>
             </details>
             <details class="group p-5">
               <summary class="cursor-pointer list-none pr-8 font-bold text-white/90">¿Hay entrenamientos en línea?</summary>
@@ -216,6 +225,23 @@ const mantra = ['MENTE', 'CUERPO', 'DISCIPLINA', 'RESULTADOS'];
             </details>
           </div>
         </section>
+      </section>
+      <section id="galeria" class="border-t border-white/10 px-5 py-10 lg:col-span-2 lg:px-0" aria-labelledby="gallery-title">
+        <div class="mb-6">
+          <p class="text-xs font-bold tracking-[0.3em] text-[var(--acid)]">EN EQUIPO</p>
+          <h2 id="gallery-title" class="mt-3 text-3xl font-black tracking-tight">Momentos de natación</h2>
+          <p class="mt-3 text-sm leading-relaxed text-white/70">Entrenamiento, competencias y experiencias junto a la alberca.</p>
+        </div>
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {gallery.map((photo) => (
+            <li class="min-w-0">
+              <a href={`/assets/galeria/${photo.file}.webp`} target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-white/15 bg-white/[.03] hover:border-[var(--acid)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--acid)]" aria-label={`${photo.alt}. Abrir foto completa en otra pestaña`}>
+                <img src={`/assets/galeria/${photo.file}.webp`} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-105" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-xs text-white/60">Toca una foto para verla completa.</p>
       </section>
     </main>
   </body>
