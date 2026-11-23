@@ -1,0 +1,22 @@
+<script>
+  import { inject, track } from '@vercel/analytics';
+  if (import.meta.env.PROD) {
+    inject();
+    const source = new URLSearchParams(location.search).get('utm_source');
+    const channels = ['instagram', 'berimbau', 'comunidad-triatlon'];
+    try {
+      if (source && channels.includes(source)) sessionStorage.setItem('ecab-canal', source);
+    } catch { /* Private browsing can disable session storage. */ }
+    document.addEventListener('click', event => {
+      const link = event.target instanceof Element && event.target.closest('a');
+      if (!link) return;
+      const target = new URL(link.href);
+      const name = target.hostname === 'wa.me' ? 'clic_whatsapp'
+        : target.origin === location.origin && target.hash === '#agenda' ? 'clic_agenda' : null;
+      if (!name) return;
+      let canal = 'sin_etiqueta';
+      try { canal = sessionStorage.getItem('ecab-canal') || canal; } catch {}
+      track(name, { pagina: location.pathname, canal });
+    });
+  }
+</script>

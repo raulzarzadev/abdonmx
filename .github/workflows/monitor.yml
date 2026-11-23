@@ -1,0 +1,37 @@
+name: Monitoreo de abdon.mx
+on:
+  schedule:
+    - cron: '23 14 * * *'
+    - cron: '37 15 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  produccion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar sitio, sitemap y enlaces de reserva
+        run: python3 scripts/monitor.py
+      - name: Verificar el servicio externo de agenda
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 20 https://nadamas.app/widget.js -o /dev/null
+          curl --fail --silent --show-error --location --retry 2 --max-time 20 https://nadamas.app/embed/coach/hJ3lwzAlTkQkaMev2ro8Of129d83 -o /dev/null
+  revision-mensual:
+    if: github.event.schedule == '37 15 1 * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir la revisión de búsqueda y citas del mes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Revisión SEO e IA · $(date -u +%Y-%m)"
+          existing=$(gh issue list --state all --search "in:title $title" --json title --jq '.[].title')
+          if ! grep -Fxq "$title" <<< "$existing"; then
+            gh issue create --title "$title" --body-file docs/revision-mensual.md
+          fi
