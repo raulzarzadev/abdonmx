@@ -14,7 +14,7 @@ y corredores que preparan una competencia concreta.
 ## Servicios
 
 - Clases presenciales de natación para todas las edades en Club Berimbau, Lomas Verdes 1.ª Sección, Naucalpan de Juárez, Estado de México
-  (iniciación, corrección de técnica de nado y alto rendimiento)
+  (adultos principiantes, niñas y niños, técnica de crol y preparación para competencias; consulta formato y edad de ingreso)
 - Preparación de triatlón: natación, ciclismo y carrera, planificada por objetivo de competencia
 - Atletismo y preparación física
 - Entrenamientos en línea: programas personalizados, seguimiento continuo y ajustes por progreso
@@ -26,6 +26,9 @@ y corredores que preparan una competencia concreta.
 - ¿Hay clases a distancia? Sí, entrenamientos en línea con programas personalizados y seguimiento.
 - ¿Para qué edades? Todas las edades, desde iniciación hasta alto rendimiento.
 - ¿Cómo se agenda? En https://abdon.mx/#agenda o por WhatsApp al +52 55 3253 5233.
+
+- ¿Hay entrenamiento máster? Consulta las opciones de entrenamiento para tu nivel y objetivos, sin asumir disponibilidad de un grupo específico.
+- ¿Cuánto cuesta y cómo ingreso al club? Confirma formato, duración, costo, disponibilidad y condiciones de acceso con Abdon antes de acudir, incluida membresía o invitación si corresponde.
 
 ## Contacto
 
@@ -40,6 +43,6 @@ Mente, cuerpo, disciplina y resultados. Disciplina, técnica y progreso.
 
 ## Natación presencial y guías
 
-- [Clases de natación en Lomas Verdes](https://abdon.mx/natacion-lomas-verdes/)
+- [Clases de natación personalizada en Lomas Verdes](https://abdon.mx/natacion-lomas-verdes/)
 - [Primera clase en Club Berimbau](https://abdon.mx/natacion-lomas-verdes/primera-clase/)
-- [Natación para un primer triatlón](https://abdon.mx/natacion-lomas-verdes/primer-triatlon/)
+- [Natación para un primer triatlón en Naucalpan](https://abdon.mx/natacion-lomas-verdes/primer-triatlon/)
