@@ -1,31 +1,57 @@
 ---
 import '../styles/global.css';
 import Analytics from '../components/Analytics.astro';
-const { title, description, service = false } = Astro.props;
+const { title, description, service = false, modified } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const base = '/natacion-lomas-verdes/';
+const home = new URL('/', Astro.site).href;
+const person = home + '#person';
+const business = home + '#business';
+const breadcrumbs = [
+  { name: 'EcabMx', url: home, href: '/' },
+  ...(!service ? [{ name: 'Natación en Lomas Verdes', url: new URL(base, Astro.site).href, href: base }] : []),
+  { name: service ? 'Clases de natación' : title, url: canonical, href: Astro.url.pathname },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', '@id': person, name: 'S. Abdon Marín', url: home, jobTitle: 'Entrenador personalizado de natación, atletismo y triatlón', sameAs: ['https://www.instagram.com/ecab.mx'] },
+    { '@type': 'Organization', '@id': business, name: 'EcabMx', url: home },
+    { '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumb', itemListElement: breadcrumbs.map((crumb, index) => ({
+        '@type': 'ListItem', position: index + 1, name: crumb.name, item: crumb.url,
+    })) },
+    {
+      '@type': service ? 'Service' : 'Article',
+      '@id': canonical + (service ? '#service' : '#article'),
+      name: title, description, url: canonical,
+      ...(service ? { serviceType: 'Clases personalizadas de natación', provider: { '@id': person }, areaServed: { '@type': 'City', name: 'Naucalpan de Juárez' } } :
+        { headline: title, inLanguage: 'es-MX', author: { '@id': business }, publisher: { '@id': business }, mainEntityOfPage: canonical, image: 'https://abdon.mx/og.jpg', ...(modified ? { dateModified: modified } : {}) }),
+    },
+  ],
+};
+const modifiedLabel = modified && new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(modified + 'T00:00:00Z'));
 ---
 <!doctype html>
 <html lang="es-MX"><head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{title} | EcabMx</title><meta name="description" content={description} />
   <link rel="canonical" href={canonical} /><link rel="icon" href="/favicon.svg" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta property="og:title" content={title} /><meta property="og:description" content={description} />
   <meta property="og:type" content={service ? 'website' : 'article'} /><meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="EcabMx" /><meta property="og:locale" content="es_MX" />
   <meta property="og:image" content="https://abdon.mx/og.jpg" /><meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context':'https://schema.org', '@type':service ? 'Service' : 'Article',
-    name:title, description, url:canonical,
-    ...(service ? {provider:{'@id':'https://abdon.mx/#person'}, areaServed:'Naucalpan de Juárez'} :
-      {headline:title,inLanguage:'es-MX',publisher:{'@id':'https://abdon.mx/#business'}})
-  })} />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <Analytics />
 </head><body class="bg-[#080b07] text-white">
 <main class="mx-auto max-w-3xl px-6 py-8 sm:py-14">
 <nav aria-label="Ruta de navegación"><ol class="flex flex-wrap gap-2 text-sm text-white/75">
-<li><a href="/">EcabMx</a></li>{!service && <li><a href={base}>Natación en Lomas Verdes</a></li>}
-<li><a href={Astro.url.pathname} aria-current="page">{service ? 'Natación en Lomas Verdes' : 'Guía'}</a></li></ol></nav>
+{breadcrumbs.map((crumb, index) => <li>{index === breadcrumbs.length - 1
+  ? <span aria-current="page">{crumb.name}</span>
+  : <a href={crumb.href}>{crumb.name}</a>}</li>)}
+</ol></nav>
 <h1 class="mt-10 text-4xl font-black tracking-tight sm:text-6xl">{title}</h1>
+{!service && <p class="mt-4 text-sm text-white/65">Guía de <a class="underline underline-offset-4" href="/">EcabMx</a>{modified && <> · Actualizada el <time datetime={modified}>{modifiedLabel}</time></>}</p>}
 <p class="my-6 text-xl leading-relaxed text-white/85">{description}</p>
 <div class="copy"><slot /></div>
 <div class="mt-9 flex flex-wrap gap-4 border-t border-white/20 pt-6">
@@ -37,8 +63,11 @@ const base = '/natacion-lomas-verdes/';
   nav a,.copy :global(a) {text-decoration:underline;text-underline-offset:.2em}
   [aria-current] {font-weight:700}
   .copy :global(h2) {font-size:1.55rem;font-weight:750;margin:1.8rem 0 .45rem}
+  .copy :global(h3) {font-size:1.15rem;font-weight:700;margin:1.3rem 0 .35rem}
   .copy :global(p),.copy :global(li) {line-height:1.7;color:#d8dcd5}
+  .copy :global(p + p) {margin-top:.8rem}
   .copy :global(a) {color:#b7ff00}
   .copy :global(ul) {list-style:disc;padding-inline-start:1.4rem}
+  .copy :global(li + li) {margin-top:.4rem}
   a:focus-visible {outline:3px solid #b7ff00;outline-offset:4px}
 </style>
